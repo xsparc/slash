@@ -7,6 +7,7 @@
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
 #include "Components/InputComponent.h"
+#include "GameFramework/FloatingPawnMovement.h"
 
 // Sets default values
 ABird::ABird()
@@ -20,6 +21,8 @@ ABird::ABird()
 
 	BirdMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("BirdMesh"));
 	BirdMesh->SetupAttachment(GetRootComponent());
+
+	MovementComponent = CreateDefaultSubobject<UFloatingPawnMovement>(TEXT("MovementComponent"));
 
 	AutoPossessPlayer = EAutoReceiveInput::Player0;
 }
@@ -45,10 +48,11 @@ void ABird::MoveForward(float Value)
 
 void ABird::Move(const FInputActionValue& Value)
 {
-	const bool CurrentValue = Value.Get<bool>();
-	if (CurrentValue)
+	const float DirectionValue = Value.Get<float>();
+	if (GetController() && DirectionValue != 0.f)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("IA_Move triggered"))
+		FVector Forward = GetActorForwardVector();
+		AddMovementInput(Forward, DirectionValue);
 	}
 }
 

@@ -11,6 +11,7 @@ class UCapsuleComponent;
 class USkeletalMeshComponent;
 class UInputMappingContext;
 class UInputAction;
+class UPawnMovementComponent;
 
 UCLASS()
 class SLASH_API ABird : public APawn
@@ -34,6 +35,9 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input)
 	UInputAction* MoveAction;
+
+	UPROPERTY(VisibleAnywhere)
+	UPawnMovementComponent* MovementComponent;
 
 	void Move(const FInputActionValue& Value);
 
