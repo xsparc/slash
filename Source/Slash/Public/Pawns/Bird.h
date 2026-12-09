@@ -14,6 +14,7 @@ class UInputAction;
 class UPawnMovementComponent;
 class USpringArmComponent;
 class UCameraComponent;
+class UEnhancedInputLocalPlayerSubsystem;
 
 UCLASS()
 class SLASH_API ABird : public APawn
@@ -26,10 +27,13 @@ public:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+	virtual void PawnClientRestart() override;
 
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void UnPossessed() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	void MoveForward(float Value);
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input)
@@ -48,6 +52,11 @@ protected:
 	void Look(const FInputActionValue& Value);
 
 private:
+	friend class FSlashBirdInputTest;
+	void RefreshMappingContext();
+	void RemoveMappingContext();
+	TWeakObjectPtr<UEnhancedInputLocalPlayerSubsystem> MappingSubsystem;
+	TWeakObjectPtr<UInputMappingContext> InstalledMappingContext;
 	UPROPERTY(VisibleAnywhere)
 	UCapsuleComponent* Capsule;
 
