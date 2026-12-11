@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "25e8b4061098a2472b945488a1a1fced70b27110",
+  "scanned_at": "2026-12-09",
+  "coverage": ["all repository source/configuration", "GitHub commits, PRs, issues and CI", "installed engine build and automation capabilities"],
+  "findings": [{
+    "finding": "Source-only prototype lacks reproducible build/tests and its Bird input assumes unavailable assets and initial possession.",
+    "source_event_date": null,
+    "citations": ["https://dev.epicgames.com/documentation/en-us/unreal-engine/automation-test-framework-in-unreal-engine", "https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine"],
+    "confidence": "high for local source and build failures; original content is unavailable",
+    "relevance": "New gameplay cannot be verified before the actor and input foundation can execute in a clean checkout.",
+    "direction_alignment": "preserve the existing learning project and establish executable native regression coverage",
+    "opportunity_or_risk": "An explicit UE 5.8 source baseline replaces 5.4; original asset migration is unqualified. Hosted CI has no licensed engine runner.",
+    "engineering_cost": "bounded target/include repair, input lifecycle correction and real actor automation",
+    "disposition": "adopt",
+    "roadmap_delta": "source and input foundation before playable content",
+    "verification_needed": "both native Win64 targets, actual engine actor tests, empty/malformed/failure report rejection and portable CI"
+  }],
+  "overall_recommendation": "Repair and verify the source foundation; resolve content provenance before the next gameplay slice.",
+  "evidence_gaps": ["No original map, mesh or input assets in Git.", "No hosted licensed Unreal runner, rendering or packaged-game qualification."]
+}

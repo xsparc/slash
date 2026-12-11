@@ -75,3 +75,7 @@ DerivedDataCache/*
 
 # Assets
 Content/*
+
+# Python verification harness caches
+__pycache__/
+.ruff_cache/
